@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arun Vyas — Guestbook</title>
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><a href="/p/memorial/arun-vyas/">Arun Vyas</a></div>
+      <div class="nav">
+        <a href="/p/memorial/arun-vyas/photos.html">Photos</a>
+        <a href="/p/memorial/arun-vyas/speech.html">Speech</a>
+        <a href="/p/memorial/arun-vyas/guestbook.html">Guestbook</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h1">Guestbook</div>
+      <p class="p">Comments appear immediately. Admins can delete comments.</p>
+
+      <form id="cform" style="margin-top:10px;">
+        <label class="small" for="cbody">Leave a message</label>
+        <textarea id="cbody" class="input" placeholder="Share a memory, a note, or a condolence..."></textarea>
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" type="submit">Post comment</button>
+          <span id="cstatus" class="small"></span>
+        </div>
+      </form>
+
+      <div class="hr"></div>
+      <div id="clist"></div>
+    </div>
+
+    <div class="footer">
+      Be respectful. Do not post private addresses, phone numbers, or financial details.
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    const slug = 'arun-vyas';
+    wireCommentForm(slug, 'cform', 'cbody', 'cstatus', 'clist');
+    loadComments(slug, 'clist');
+  </script>
+</body>
+</html>

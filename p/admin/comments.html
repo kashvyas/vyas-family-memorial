@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Comments — Vyas Family Memorial</title>
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><a href="/p/admin/">Admin</a></div>
+      <div class="nav">
+        <a href="/">Home</a>
+        <a href="/p/admin/">Admin</a>
+        <a href="/p/admin/comments.html">Comments</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h1">Manage comments</div>
+      <p class="p">Admins can edit or delete any comment. Comments are stored with the author email and timestamp.</p>
+      <div id="status" class="notice">Loading…</div>
+      <div class="hr"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    async function loadAll() {
+      const status = document.getElementById('status');
+      const list = document.getElementById('list');
+
+      const me = await getMe();
+      if (!me.isAdmin) {
+        status.textContent = 'You are not an admin.';
+        list.innerHTML = '';
+        return;
+      }
+
+      const data = await api('/api/comments/listAll');
+      status.textContent = `Signed in as ${me.email}. Showing ${data.comments.length} comments.`;
+
+      list.innerHTML = '';
+      if (!data.comments.length) {
+        list.innerHTML = '<div class="small">No comments yet.</div>';
+        return;
+      }
+
+      for (const c of data.comments) {
+        const row = document.createElement('div');
+        row.className = 'comment';
+        row.innerHTML = `
+          <div class="meta">
+            <span><b>${escapeHtml(c.memorial)}</b> — ${escapeHtml(c.author_email || 'Unknown')}</span>
+            <span>${escapeHtml(fmtDate(c.created_at))}</span>
+          </div>
+          <div class="body"></div>
+        `;
+        row.querySelector('.body').textContent = c.body;
+
+        const actions = document.createElement('div');
+        actions.style.marginTop = '10px';
+        actions.style.display = 'flex';
+        actions.style.gap = '10px';
+        actions.style.flexWrap = 'wrap';
+
+        const edit = document.createElement('button');
+        edit.className = 'btn';
+        edit.textContent = 'Edit';
+        edit.onclick = async () => {
+          const next = prompt('Edit comment (max 2000 chars):', c.body);
+          if (next === null) return;
+          const body = String(next).trim();
+          if (body.length < 3) return alert('Too short.');
+          if (body.length > 2000) return alert('Too long.');
+          await api('/api/comments/update', { method:'POST', body: JSON.stringify({ id: c.id, body }) });
+          await loadAll();
+        };
+
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger';
+        del.textContent = 'Delete';
+        del.onclick = async () => {
+          if (!confirm('Delete this comment?')) return;
+          await api('/api/comments/delete', { method:'POST', body: JSON.stringify({ id: c.id }) });
+          await loadAll();
+        };
+
+        actions.appendChild(edit);
+        actions.appendChild(del);
+        row.appendChild(actions);
+        list.appendChild(row);
+      }
+    }
+
+    loadAll().catch(e => {
+      document.getElementById('status').textContent = e.message || 'Failed.';
+    });
+  </script>
+</body>
+</html>

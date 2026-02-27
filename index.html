@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyas Family Memorial</title>
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Vyas Family Memorial</div>
+      <div class="nav">
+        <a href="/">Home</a>
+        <a href="/memorial/arun-vyas/">Arun</a>
+        <a href="/memorial/tara-vyas/">Tara</a>
+        <a href="/p/admin/">Admin</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h1">In loving memory</div>
+      <p class="p">This site contains public cover pages and private family sections. Private sections require approved-email access.</p>
+      <div class="notice">
+        <b>Private access:</b> If you should have access, ask Kash to add your email to the allowlist.
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="grid">
+      <div class="card hero">
+        <img src="/assets/images/arun.jpg" alt="Arun Vyas" />
+        <div>
+          <div class="h2">Arun Vyas</div>
+          <div class="small">Cover page (public)</div>
+          <div class="kv"><span>Memorial</span><span>Photos</span><span>Guestbook</span></div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="/memorial/arun-vyas/">View cover</a>
+            <a class="btn" href="/p/memorial/arun-vyas/">Enter private</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hero">
+        <img src="/assets/images/tara.jpg" alt="Tara Vyas" />
+        <div>
+          <div class="h2">Tara Vyas</div>
+          <div class="small">Cover page (public)</div>
+          <div class="kv"><span>Memorial</span><span>Photos</span><span>Guestbook</span></div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="/memorial/tara-vyas/">View cover</a>
+            <a class="btn" href="/p/memorial/tara-vyas/">Enter private</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © <span id="y"></span> Vyas family. Private pages require approved-email access.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Vyas Family Memorial</title>
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><a href="/">Vyas Family Memorial</a></div>
+      <div class="nav">
+        <a href="/">Home</a>
+        <a href="/p/admin/">Admin</a>
+        <a href="/p/admin/comments.html">Comments</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h1">Admin</div>
+      <p class="p">Admins can remove comments and update memorial pages by editing the site files and redeploying.</p>
+      <div class="notice" id="me">Checking access…</div>
+
+      <div class="hr"></div>
+
+      <div class="row">
+        <a class="btn" href="/p/admin/comments.html">Manage comments</a>
+        <a class="btn" href="/memorial/arun-vyas/">Arun cover</a>
+        <a class="btn" href="/memorial/tara-vyas/">Tara cover</a>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="h2">Add a new memorial (quick checklist)</div>
+      <ol class="small">
+        <li>Create: <code>/memorial/&lt;slug&gt;/index.html</code> (public cover page)</li>
+        <li>Create: <code>/p/memorial/&lt;slug&gt;/{index.html,photos.html,speech.html,guestbook.html}</code> (private pages)</li>
+        <li>Add featured image to <code>/assets/images/</code></li>
+        <li>Deploy (Cloudflare Pages auto-deploys on git push)</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    (async () => {
+      const info = await getMe();
+      const el = document.getElementById('me');
+      if (!info.email) {
+        el.textContent = 'Not signed in.';
+        return;
+      }
+      el.innerHTML = `Signed in as <b>${info.email}</b>. Admin: <b>${info.isAdmin ? 'Yes' : 'No'}</b>.`;
+    })();
+  </script>
+</body>
+</html>

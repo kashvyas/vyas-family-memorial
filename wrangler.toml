@@ -1,0 +1,13 @@
+name = "vyasfamily"
+compatibility_date = "2026-02-21"
+
+[vars]
+# Comma-separated admin emails (lower/upper case ok)
+ADMIN_EMAILS = "kashvyas@hotmail.com,nimishabhatt@hotmail.com,prishavyas@gmail.com,vishanvyas@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vyasfamily_comments"
+# Set this after running: wrangler d1 create vyasfamily_comments
+# database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+database_id = "__REPLACE_ME__"
